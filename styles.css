@@ -1,0 +1,113 @@
+* { box-sizing: border-box }
+:root {
+  font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+  color: #18263e;
+  background: #f5f7fb;
+  --blue: #3157ce;
+  --rule: 1px solid #dce2ed;
+  --muted: #586880;
+}
+body, h1, h2, p { margin: 0 }
+.wrap { width: min(960px, 92%); margin: auto }
+.bar, h1, footer, footer div, button, .price { display: flex; align-items: center; gap: 10px }
+.bar { justify-content: space-between }
+header { background: white; border-bottom: var(--rule); padding: 18px 0 }
+h1, h2 { font-size: 22px; letter-spacing: -.65px; font-weight: 650 }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+h1 svg { width: 36px; height: 36px }
+button {
+  background: none; border: 0; color: var(--blue); font: 600 14px "Segoe UI", system-ui, sans-serif;
+  padding: 0 10px; height: 42px; border-radius: 7px; cursor: pointer; justify-content: center;
+}
+[hidden] { display: none !important }
+button:hover { background: #eef3ff }
+#save, #export { padding: 0 18px; background: var(--blue); color: white }
+#save:hover, #export:hover { background: #2347b7 }
+#export:disabled { background: #e6ebf6; color: #556685 }
+button:disabled { cursor: default }
+form, article, #empty, .panels section {
+  background: white; border: var(--rule); border-radius: 14px;
+  box-shadow: 0 3px 8px #18263e06; padding: 26px 30px;
+}
+form { margin: 36px 0; padding-bottom: 0 }
+.bar > span, p, #empty, .items { font-size: 14px; color: var(--muted) }
+.details, .line { display: grid; gap: 18px; align-items: end }
+.details { grid-template-columns: repeat(2,minmax(0, 210px)); margin: 22px 0; padding-bottom: 24px; border-bottom: var(--rule) }
+.line { grid-template-columns: 1fr 12% 19% 16% 36px; margin-bottom: 10px }
+label, .subtotal { font-size: 14px; font-weight: 550; min-width: 0; color: #394861 }
+input, textarea, select, .price {
+  width: 100%; min-width: 0; display: block; margin-top: 7px; height: 44px; border-radius: 7px;
+  border: 1px solid #cbd4e3; background: white; color: #172439; padding: 10px 12px;
+  font-family: inherit; font-size: 16px; line-height: 22px; font-weight: 400;
+}
+textarea { resize: vertical; min-height: 44px }
+input:focus, textarea:focus, .price:focus-within { outline: 2px solid var(--blue); outline-offset: 1px }
+.price { display: flex; color: var(--muted) }
+.price input { margin: 0; border: none; padding: 0; height: 100%; outline: none }
+.subtotal { text-align: right }
+.subtotal strong { display: block; font-size: 16px; color: #18263e; margin-top: 7px; line-height: 44px; overflow-wrap: anywhere }
+.remove { color: var(--muted) }
+.remove:hover:enabled { background: #ffeff0; color: #9c2335 }
+.remove:disabled { opacity: .4; background: none }
+#add { margin: 0 0 18px -8px; gap: 5px }
+#error:not(:empty), #importError:not(:empty) { color: #ad1832; padding-bottom: 16px }
+#empty a { color: var(--blue) }
+footer { border-top: var(--rule); padding: 20px 0; flex-wrap: wrap }
+footer div { margin-right: auto; font-weight: 500; color: var(--muted) }
+strong { font-weight: 650; font-variant-numeric: tabular-nums }
+#total { font-size: 24px; color: #18263e; letter-spacing: -.6px; overflow-wrap: anywhere }
+header .bar { flex-wrap: wrap; column-gap: 36px }
+nav { display: flex; gap: 20px; margin-right: auto }
+nav a { padding: 10px 4px; color: var(--muted); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent }
+nav a:hover, nav a[aria-current=page] { color: var(--blue); border-color: currentColor }
+.storage { text-align: center; margin: 24px auto 40px }
+#dashboardView { margin-top: 36px; overflow-wrap: anywhere }
+#filters { display: grid; grid-template-columns: 1fr 1fr 1.4fr auto; align-items: end; gap: 16px; padding: 20px; margin: 18px 0 }
+#notice:not(:empty) { margin: 24px 0 }
+.metrics, .panels { display: grid; gap: 16px; margin-top: 24px }
+.metrics { grid-template-columns: repeat(4, 1fr); color: var(--muted); font-size: 14px }
+.metrics strong { display: block; color: #18263e; font-size: clamp(20px, 3vw, 30px) }
+.metrics div:first-child strong, summary { color: var(--blue) }
+.panels { grid-template-columns: 1.6fr 1fr }
+.panels section { min-width: 0; padding: 22px }
+.panels p { margin: 4px 0 20px }
+.plot { display: flex; justify-content: space-evenly; align-items: end; height: 190px; gap: 1%; border-block: var(--rule); margin: 6px 0; background: repeating-linear-gradient(#edf0f6 0 1px, transparent 1px 25%) }
+.plot i, .track i { display: block; background: var(--blue); border-radius: 4px 4px 0 0; flex: 1; max-width: 56px }
+.track, .track i { height: 8px; border-radius: 6px; max-width: none }
+.track { margin: 6px 0 18px; background: #edf0f6 }
+summary { cursor: pointer; margin: 18px 0 10px; font-size: 14px }
+#values .bar { padding: 6px 0; border-top: var(--rule); font-size: 14px }
+section > .bar { margin-bottom: 16px; flex-wrap: wrap }
+#empty { text-align: center; padding: 32px }
+#empty svg { width: 46px; height: 46px; color: #6481da }
+#empty b { display: block; margin: 7px 0 3px; font-size: 16px; color: #273854 }
+article { margin-bottom: 10px; overflow-wrap: anywhere; padding-block: 20px 10px }
+article button { display: inline-flex; margin-left: -10px; margin-right: 14px }
+.items { margin-top: 8px; white-space: pre-wrap }
+@media (max-width: 700px) {
+  nav { order: 3; width: 100% }
+  nav a { flex: 1; text-align: center }
+  header { padding-bottom: 0 }
+  #filters, .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+  #filters { padding: 14px }
+  #filters input { padding-inline: 4px }
+  .panels { grid-template-columns: 1fr }
+  form, article { padding: 18px 16px 0 }
+  form { margin: 22px 0 }
+  h1, h2 { font-size: 18px }
+  h1 svg { width: 28px; height: 28px }
+  #export, #save { padding: 0 10px; font-size: 13px; gap: 5px }
+  .details, .line { gap: 12px; grid-template-columns: 2fr 3fr }
+  .line + .line { border-top: var(--rule); padding-top: 14px }
+  .line label:first-child { grid-column: 1/-1 }
+  .subtotal { grid-column: 2; grid-row: 3; display: flex; justify-content: end; align-items: center; gap: 8px }
+  .subtotal strong { margin: 0 }
+  .remove { justify-self: start }
+  #total { font-size: 20px }
+  footer div { flex-wrap: wrap; gap: 6px }
+}
+@media (max-width: 380px) {
+  #export svg { display: none }
+  h1 { gap: 5px; font-size: 16px }
+  .details { grid-template-columns: 1fr }
+}
